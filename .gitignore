@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 数据库（运行期数据，非源码）
+*.db
+*.db-shm
+*.db-wal
+
+# 日志
+*.log
+log/
+
+# 备份文件
+*.bak
+*.backup
+
+# WorkBuddy 工作区配置
+.workbuddy/
+
+# 临时/测试文件
+test_*.csv
+test_*.py
+
+# 系统文件
+Thumbs.db
+.DS_Store
