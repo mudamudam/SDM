@@ -1,0 +1,95 @@
+{
+  "time_calibration": {
+    "time_offset_seconds": 28,
+    "time_offset_description": "设备时间与实际时间的时差（秒），实际时间 = 设备时间 + time_offset_seconds"
+  },
+  "modbus_connection": {
+    "device_ip": "10.20.164.15",
+    "device_port": 502,
+    "timeout": 5
+  },
+  "energy_monitoring": {
+    "total_electricity_addr": 10172,
+    "total_electricity_byte_order": "big",
+    "total_electricity_data_type": "int",
+    "total_electricity_byte_count": 4,
+    "check_interval_seconds": 5,
+    "thread_sleep_time": 1,
+    "log_interval_seconds": 5
+  },
+  "time_periods": {
+    "periods": [
+      {
+        "index": 0,
+        "name": "高峰时段",
+        "start_time": "08:00",
+        "end_time": "12:00",
+        "time_node": "08:00",
+        "electricity_addr": 14336,
+        "type": "peak"
+      },
+      {
+        "index": 1,
+        "name": "平段时段",
+        "start_time": "06:00",
+        "end_time": "08:00",
+        "time_node": "06:00",
+        "electricity_addr": 14340,
+        "type": "normal"
+      },
+      {
+        "index": 2,
+        "name": "低谷时段",
+        "start_time": "22:00",
+        "end_time": "24:00",
+        "time_node": "22:00",
+        "electricity_addr": 14344,
+        "type": "valley"
+      },
+      {
+        "index": 3,
+        "name": "低谷时段",
+        "start_time": "00:00",
+        "end_time": "06:00",
+        "time_node": "00:00",
+        "electricity_addr": 14344,
+        "type": "valley"
+      },
+      {
+        "index": 4,
+        "name": "平段时段",
+        "start_time": "12:00",
+        "end_time": "16:00",
+        "time_node": "12:00",
+        "electricity_addr": 14340,
+        "type": "normal"
+      },
+      {
+        "index": 5,
+        "name": "高峰时段",
+        "start_time": "16:00",
+        "end_time": "20:00",
+        "time_node": "16:00",
+        "electricity_addr": 14336,
+        "type": "peak"
+      },
+      {
+        "index": 6,
+        "name": "平段时段",
+        "start_time": "20:00",
+        "end_time": "22:00",
+        "time_node": "20:00",
+        "electricity_addr": 14340,
+        "type": "normal"
+      }
+    ]
+  },
+  "logging": {
+    "log_file": "log/CT4.log",
+    "log_level": "INFO",
+    "max_bytes": 512000,
+    "flush_interval": 60,
+    "backup_count": 0,
+    "enable_debug_output": true
+  }
+}

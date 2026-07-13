@@ -1,0 +1,7 @@
+{
+    "host": "10.20.164.16",
+    "port": 5000,
+    "db_path": "SDM_DATA.db",
+    "refresh_interval": 3,
+    "page_size": 100
+}

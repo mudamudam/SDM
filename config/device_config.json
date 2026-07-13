@@ -1,0 +1,5 @@
+{
+  "device_ip": "10.20.164.15",
+  "modbus_port": 502,
+  "db_path": "SDM_DATA.db"
+}

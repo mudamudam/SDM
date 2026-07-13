@@ -1,0 +1,87 @@
+{
+  "modbus_connection": {
+    "device_ip": "10.20.164.15",
+    "device_port": 502,
+    "timeout": 5,
+    "description": "Modbus TCP连接配置"
+  },
+  "logging": {
+    "log_file": "CYCLE/cycle.log",
+    "log_level": "INFO",
+    "max_age_seconds": 360,
+    "console_output": true,
+    "description": "日志配置"
+  },
+  "weighing_state_machine": {
+    "signal_register_addr": {
+      "value": 3010,
+      "description": "抓斗状态信号寄存器地址（包含open_bit, close_bit）"
+    },
+    "close_register_addr": {
+      "value": 3010,
+      "description": "抓斗闭合信号寄存器地址（通常与signal_register_addr相同）"
+    },
+    "open_bit": {
+      "value": 2,
+      "description": "抓斗打开信号对应的位地址"
+    },
+    "close_bit": {
+      "value": 1,
+      "description": "抓斗闭合信号对应的位地址"
+    },
+    "rise_register_addr": {
+      "value": 3011,
+      "description": "抓斗上升信号寄存器地址（独立的寄存器）"
+    },
+    "rise_bit": {
+      "value": 1,
+      "description": "抓斗上升信号对应的位地址"
+    },
+    "weight_register_addr": {
+      "value": 6604,
+      "byte_count": 2,
+      "description": "重量数据寄存器地址（读取）"
+    },
+    "weight_byte_order": {
+      "value": "big",
+      "description": "重量数据字节序（big=大端，little=小端）"
+    },
+    "poll_interval": {
+      "value": 0.1,
+      "description": "状态轮询间隔（秒）"
+    }
+  },
+  "write_registers": {
+    "total_weight_addr": {
+      "value": 14300,
+      "byte_count": 8,
+      "description": "累计重量写入地址"
+    },
+    "cycle_weight_addr": {
+      "value": 14308,
+      "byte_count": 8,
+      "description": "当次循环重量写入地址"
+    },
+    "cycle_duration_addr": {
+      "value": 14316,
+      "byte_count": 2,
+      "description": "当次循环时长写入地址"
+    },
+    "cycle_count_addr": {
+      "value": 14318,
+      "byte_count": 2,
+      "description": "循环次数写入地址"
+    },
+    "full_load_ratio_addr": {
+      "value": 14320,
+      "byte_count": 2,
+      "description": "满载率写入地址"
+    }
+  },
+  "error_handling": {
+    "max_errors": 10,
+    "error_sleep_time": 10,
+    "update_interval": 5,
+    "description": "错误处理配置"
+  }
+}

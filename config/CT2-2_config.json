@@ -1,0 +1,39 @@
+{
+  "modbus_connection": {
+    "device_ip": "10.20.164.15",
+    "device_port": 502,
+    "timeout": 5
+  },
+  "logging": {
+    "log_file": "log/CT2_energy.log",
+    "log_level": "INFO",
+    "max_bytes": 512000,
+    "flush_interval": 60,
+    "backup_count": 0
+  },
+  "energy_calculator": {
+    "total_electricity_addr": 10172,
+    "total_workload_addr": 14300,
+    "work_hours_addr": 14004,
+    "energy_per_ton_addr": 14048,
+    "output_per_hour_addr": 14052,
+    "total_electricity_output_addr": 14332,
+    "base_electricity": 32822,
+    "update_interval": 5,
+    "thread_sleep_time": 1,
+    "electricity_byte_order": "big",
+    "electricity_data_type": "int",
+    "electricity_byte_count": 4,
+    "energy_byte_order": "big",
+    "energy_data_type": "int",
+    "energy_byte_count": 4,
+    "output_byte_order": "big",
+    "output_data_type": "int",
+    "output_byte_count": 4
+  },
+  "data_persistence": {
+    "load_file": "config/load_CT4.json",
+    "total_electricity_key": "total_electricity",
+    "base_electricity_key": "base_electricity"
+  }
+}

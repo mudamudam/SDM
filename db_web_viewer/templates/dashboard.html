@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDM 数据库实时监控</title>
+    <style>
+        /* ============================================================
+           全局样式
+           ============================================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            padding: 20px;
+        }
+
+        /* ---- 顶部标题栏 ---- */
+        .header {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: #fff;
+            padding: 18px 28px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .header .status-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+        }
+        .status-bar .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 1.5s infinite;
+        }
+        .dot.green  { background: #4caf50; }
+        .dot.yellow { background: #ffc107; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50%      { opacity: 0.4; }
+        }
+
+        .status-bar .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* ---- 表格卡片容器 ---- */
+        .table-card {
+            background: #fff;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .table-card .card-header {
+            background: #f8f9fb;
+            padding: 14px 20px;
+            border-bottom: 1px solid #e8eaed;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .table-card .card-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a73e8;
+        }
+        .table-card .card-header .meta {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* ---- 表格样式 ---- */
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        thead th {
+            background: #f8f9fb;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #e0e0e0;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+        }
+        tbody td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            white-space: nowrap;
+        }
+        tbody tr:hover {
+            background: #f5f8ff;
+        }
+        tbody tr:nth-child(even) {
+            background: #fafbfc;
+        }
+        tbody tr:nth-child(even):hover {
+            background: #f0f5ff;
+        }
+
+        /* ---- 空数据 / 错误提示 ---- */
+        .empty-msg, .error-msg {
+            padding: 20px;
+            text-align: center;
+            color: #999;
+        }
+        .error-msg { color: #e53935; }
+
+        /* ---- 可编辑单元格样式 ---- */
+        .editable {
+            cursor: pointer;
+            position: relative;
+        }
+        .editable:hover {
+            background: #fff8e1;
+        }
+        .editable .edit-icon {
+            display: none;
+            font-size: 11px;
+            margin-left: 6px;
+            color: #999;
+        }
+        .editable:hover .edit-icon {
+            display: inline;
+        }
+        .editable.editing {
+            padding: 0;
+        }
+        .editable input {
+            width: 100%;
+            border: 2px solid #1a73e8;
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-size: 13px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .editable .edit-actions {
+            display: inline-flex;
+            gap: 4px;
+            margin-left: 6px;
+        }
+        .editable .edit-actions button {
+            border: none;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .editable .edit-actions .btn-confirm {
+            background: #4caf50;
+            color: #fff;
+        }
+        .editable .edit-actions .btn-cancel {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        /* ---- 操作反馈提示 ---- */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast.success { background: #4caf50; }
+        .toast.error   { background: #e53935; }
+
+        /* ---- 自动刷新提示条 ---- */
+        .refresh-bar {
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            color: #999;
+            background: #fafafa;
+            border-top: 1px solid #eee;
+        }
+        .refresh-bar .countdown {
+            color: #1a73e8;
+            font-weight: 600;
+        }
+
+        /* ---- 响应式适配 ---- */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .header { flex-direction: column; gap: 10px; text-align: center; }
+            .header h1 { font-size: 18px; }
+            table { font-size: 12px; }
+            thead th, tbody td { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         顶部标题栏
+         显示服务名称、数据库状态、下次刷新倒计时
+         ============================================================ -->
+    <div class="header">
+        <h1>📊 SDM 数据库实时监控</h1>
+        <div class="status-bar">
+            <span class="badge">
+                <span class="dot green" id="statusDot"></span>
+                <span id="statusText">运行中</span>
+            </span>
+            <span class="badge">
+                下次刷新: <span class="countdown" id="countdown">--</span>s
+            </span>
+            <span class="badge" id="timeDisplay"></span>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         数据容器 —— 由 JavaScript 动态填充
+         操作反馈提示（toast）
+         ============================================================ -->
+    <div id="dashboard"></div>
+    <div id="toast" class="toast"></div>
+
+    <!-- ============================================================
+         JavaScript 逻辑
+         通过 fetch() 定时轮询 /api/data 接口，获取最新数据并渲染
+         ============================================================ -->
+    <script>
+        // ---- 配置 ----
+        // 刷新间隔（秒），由后端服务启动时从配置文件读取并注入到此占位符
+        const REFRESH_INTERVAL = __REFRESH_INTERVAL__;
+        let countdownValue = REFRESH_INTERVAL;
+
+        // 可编辑的表名和字段（前端修改用）
+        const EDITABLE_TABLES = ["device_status", "analysis_status"];
+        const EDITABLE_FIELDS = ["total_count", "total_time"];
+
+        // ---- 编辑时暂停自动刷新 ----
+        let editingPaused = false;      // 正在编辑中
+        let autoTimer = null;           // 自动刷新定时器
+        let countdownTimer = null;      // 倒计时定时器
+
+        /**
+         * 格式化时间戳为 HH:MM:SS
+         */
+        function formatTime() {
+            const d = new Date();
+            return d.toTimeString().slice(0, 8);
+        }
+
+        /**
+         * 更新页面顶部的时间显示
+         */
+        function updateTimeDisplay() {
+            document.getElementById("timeDisplay").textContent = formatTime();
+        }
+
+        /**
+         * 运行倒计时
+         */
+        function startCountdown() {
+            countdownValue = REFRESH_INTERVAL;
+            const el = document.getElementById("countdown");
+            const timer = setInterval(() => {
+                countdownValue--;
+                el.textContent = countdownValue;
+                if (countdownValue <= 0) {
+                    clearInterval(timer);
+                }
+            }, 1000);
+        }
+
+        /**
+         * 从后端获取数据并渲染仪表板
+         */
+        function fetchAndRender() {
+            // 获取数据
+            fetch("/api/data")
+                .then(response => {
+                    if (!response.ok) throw new Error("HTTP " + response.status);
+                    return response.json();
+                })
+                .then(data => {
+                    // 更新状态指示
+                    document.getElementById("statusDot").className = "dot green";
+                    document.getElementById("statusText").textContent = "运行中";
+                    renderDashboard(data);
+                })
+                .catch(err => {
+                    document.getElementById("statusDot").className = "dot yellow";
+                    document.getElementById("statusText").textContent = "连接失败";
+                    document.getElementById("dashboard").innerHTML =
+                        `<div class="error-msg">⚠️ 数据加载失败: ${err.message}</div>`;
+                });
+        }
+
+        /**
+         * 将后端返回的数据渲染为 HTML 表格
+         * @param {Array} tables - 服务器返回的表数据数组
+         */
+        function renderDashboard(tables) {
+            let html = "";
+
+            for (const tbl of tables) {
+                if (tbl.name === "__error__") {
+                    html += `
+                        <div class="table-card">
+                            <div class="card-header">
+                                <h2 style="color:#e53935">⚠️ 数据库错误</h2>
+                            </div>
+                            <div class="error-msg">${tbl.error}</div>
+                        </div>
+                    `;
+                    continue;
+                }
+
+                // 判断此表是否有可编辑字段
+                const hasEditable = EDITABLE_TABLES.includes(tbl.name);
+                // 过滤掉隐藏列（以下划线开头）
+                const visColumns = [];
+                const visIndices = [];
+                for (let ci = 0; ci < tbl.columns.length; ci++) {
+                    if (!tbl.columns[ci].startsWith("_")) {
+                        visColumns.push(tbl.columns[ci]);
+                        visIndices.push(ci);
+                    }
+                }
+                // 记录 editable 字段在 visColumns 中的索引
+                const editableColIndexes = {};
+                if (hasEditable) {
+                    for (let vi = 0; vi < visColumns.length; vi++) {
+                        if (EDITABLE_FIELDS.includes(visColumns[vi])) {
+                            editableColIndexes[visColumns[vi]] = vi;
+                        }
+                    }
+                }
+
+                html += `
+                    <div class="table-card" data-table="${tbl.name}">
+                        <div class="card-header">
+                            <h2>📋 ${tbl.name}</h2>
+                            <span class="meta">
+                                显示 ${tbl.display_rows} / 共 ${tbl.total_rows} 行
+                                ${tbl.total_rows > tbl.display_rows ? "（已截断）" : ""}
+                            </span>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                `;
+
+                for (const col of visColumns) {
+                    html += `<th>${col}</th>`;
+                }
+                html += `</tr></thead><tbody>`;
+
+                if (tbl.rows.length === 0) {
+                    html += `<tr><td colspan="${visColumns.length}" class="empty-msg">暂无数据</td></tr>`;
+                } else {
+                    for (let ri = 0; ri < tbl.rows.length; ri++) {
+                        const row = tbl.rows[ri];
+                        const rowid = row[0];
+                        html += `<tr data-rowid="${rowid}">`;
+                        for (let vi = 0; vi < visIndices.length; vi++) {
+                            const origIdx = visIndices[vi];
+                            const cell = row[origIdx];
+                            const fieldName = visColumns[vi];
+                            const val = (cell === null || cell === undefined) ?
+                                '<span style="color:#ccc">NULL</span>' : cell;
+
+                            if (hasEditable && EDITABLE_FIELDS.includes(fieldName)) {
+                                const dataVal = (cell === null || cell === undefined) ? 0 : cell;
+                                html += `<td class="editable" data-field="${fieldName}" data-value="${dataVal}">
+                                    <span class="cell-val">${val}</span>
+                                    <span class="edit-icon">✏️</span>
+                                </td>`;
+                            } else {
+                                html += `<td>${val}</td>`;
+                            }
+                        }
+                        html += "</tr>";
+                    }
+                }
+
+                html += `</tbody></table></div></div>`;
+            }
+
+            document.getElementById("dashboard").innerHTML = html;
+        }
+
+        /**
+         * 显示操作反馈提示
+         */
+        function showToast(message, type) {
+            const el = document.getElementById("toast");
+            el.textContent = message;
+            el.className = "toast " + type + " show";
+            clearTimeout(el._hideTimer);
+            el._hideTimer = setTimeout(() => {
+                el.classList.remove("show");
+            }, 3000);
+        }
+
+        /**
+         * 开始编辑单元格（内联编辑），同时暂停自动刷新
+         */
+        function startEditing(td) {
+            if (td.classList.contains("editing")) return;
+            editingPaused = true;
+            // 停止自动刷新定时器
+            if (autoTimer) clearInterval(autoTimer);
+            if (countdownTimer) clearInterval(countdownTimer);
+            document.getElementById("countdown").textContent = "编辑中";
+
+            const currentVal = td.getAttribute("data-value");
+            td.classList.add("editing");
+            td.innerHTML = `
+                <input type="number" step="any" value="${currentVal}">
+                <span class="edit-actions">
+                    <button class="btn-confirm">✓</button>
+                    <button class="btn-cancel">✕</button>
+                </span>
+            `;
+            const input = td.querySelector("input");
+            input.focus();
+            input.select();
+        }
+
+        /**
+         * 提交编辑内容
+         */
+        function submitEdit(td) {
+            const table = td.closest(".table-card").getAttribute("data-table");
+            const rowid = td.closest("tr").getAttribute("data-rowid");
+            const field = td.getAttribute("data-field");
+            const input = td.querySelector("input");
+            const newValue = input.value;
+
+            fetch("/api/data/update", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    table: table,
+                    rowid: parseInt(rowid),
+                    field: field,
+                    value: newValue
+                })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.status === "ok") {
+                    showToast("✅ " + table + " → " + field + " 修改成功", "success");
+                    td.setAttribute("data-value", newValue);
+                    finishEditing(td, newValue);
+                } else {
+                    showToast("❌ " + (data.message || "修改失败"), "error");
+                }
+            })
+            .catch(err => {
+                showToast("❌ 网络错误: " + err.message, "error");
+            });
+        }
+
+        /**
+         * 结束编辑，恢复显示，重启自动刷新
+         */
+        function finishEditing(td, finalValue) {
+            td.classList.remove("editing");
+            const displayVal = (finalValue === null || finalValue === "null") ?
+                '<span style="color:#ccc">NULL</span>' : finalValue;
+            td.innerHTML = `
+                <span class="cell-val">${displayVal}</span>
+                <span class="edit-icon">✏️</span>
+            `;
+            // 恢复自动刷新
+            editingPaused = false;
+            startAutoRefresh();
+        }
+
+        /**
+         * 启动/重启自动刷新定时器
+         */
+        function startAutoRefresh() {
+            if (autoTimer) clearInterval(autoTimer);
+            if (countdownTimer) clearInterval(countdownTimer);
+
+            // 立即执行一次刷新
+            fetchAndRender();
+            updateTimeDisplay();
+            startCountdown();
+
+            // 定时刷新
+            autoTimer = setInterval(() => {
+                if (editingPaused) return;  // 编辑中不刷新
+                fetchAndRender();
+                updateTimeDisplay();
+                startCountdown();
+            }, REFRESH_INTERVAL * 1000);
+        }
+
+        /**
+         * 重写倒计时，支持编辑时显示固定文字
+         */
+        function startCountdown() {
+            if (countdownTimer) clearInterval(countdownTimer);
+            countdownValue = REFRESH_INTERVAL;
+            const el = document.getElementById("countdown");
+            countdownTimer = setInterval(() => {
+                countdownValue--;
+                el.textContent = editingPaused ? "编辑中" : countdownValue;
+                if (countdownValue <= 0) {
+                    clearInterval(countdownTimer);
+                    countdownTimer = null;
+                }
+            }, 1000);
+        }
+
+        // ---- 页面加载完成后启动 ----
+        window.addEventListener("DOMContentLoaded", () => {
+            // 编辑相关——使用事件委托
+            document.getElementById("dashboard").addEventListener("click", (e) => {
+                const td = e.target.closest(".editable");
+                if (!td) return;
+
+                if (e.target.classList.contains("btn-confirm")) {
+                    submitEdit(td);
+                    return;
+                }
+                if (e.target.classList.contains("btn-cancel")) {
+                    finishEditing(td, td.getAttribute("data-value"));
+                    return;
+                }
+                if (!td.classList.contains("editing")) {
+                    startEditing(td);
+                }
+            });
+
+            document.getElementById("dashboard").addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    const td = e.target.closest(".editable.editing");
+                    if (td) submitEdit(td);
+                }
+                if (e.key === "Escape") {
+                    const td = e.target.closest(".editable.editing");
+                    if (td) finishEditing(td, td.getAttribute("data-value"));
+                }
+            });
+
+            // 启动自动刷新
+            startAutoRefresh();
+        });
+    </script>
+
+</body>
+</html>

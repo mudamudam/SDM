@@ -1,0 +1,28 @@
+{
+  "modbus_connection": {
+    "device_ip": "10.20.164.15",
+    "device_port": 502,
+    "timeout": 5
+  },
+  "logging": {
+    "log_file": "log/CT2.log",
+    "log_level": "INFO",
+    "max_age_seconds": 360,
+    "console_output": true
+  },
+  "rate_calculation": {
+    "work_t_addr": 14028,
+    "power_t_addr": 14000,
+    "total_weight_addr": 14300,
+    "total_t_rate_addr": 14040,
+    "total_perf_rate_addr": 14044,
+    "planned_output_per_hour": 360,
+    "check_interval": 5,
+    "write_interval": 60
+  },
+  "error_handling": {
+    "max_errors": 10,
+    "error_sleep_time": 10,
+    "update_interval": 5
+  }
+}
