@@ -1,8 +1,8 @@
 {
   "electricity_values": {
-    "peak": 10582.0,
-    "normal": 14833.0,
-    "valley": 10894.0
+    "peak": 0,
+    "normal": 0,
+    "valley": 0
   },
   "last_update": "2026-07-13T10:45:30.051996"
 }

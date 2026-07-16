@@ -1,6 +1,6 @@
 {
   "modbus_connection": {
-    "device_ip": "10.20.164.15",
+    "device_ip": "191.166.17.20",
     "device_port": 502,
     "timeout": 5
   },
@@ -14,11 +14,11 @@
   "energy_calculator": {
     "total_electricity_addr": 10172,
     "total_workload_addr": 14300,
-    "work_hours_addr": 14004,
+    "work_hours_addr": 14028,
     "energy_per_ton_addr": 14048,
     "output_per_hour_addr": 14052,
     "total_electricity_output_addr": 14332,
-    "base_electricity": 32822,
+    "base_electricity": 0,
     "update_interval": 5,
     "thread_sleep_time": 1,
     "electricity_byte_order": "big",

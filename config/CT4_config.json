@@ -4,7 +4,7 @@
     "time_offset_description": "设备时间与实际时间的时差（秒），实际时间 = 设备时间 + time_offset_seconds"
   },
   "modbus_connection": {
-    "device_ip": "10.20.164.15",
+    "device_ip": "191.166.17.20",
     "device_port": 502,
     "timeout": 5
   },

@@ -1,6 +1,6 @@
 {
   "modbus_connection": {
-    "device_ip": "10.20.164.15",
+    "device_ip": "191.166.17.20",
     "device_port": 502,
     "timeout": 5
   },
@@ -18,7 +18,7 @@
       "device_type": "POWER",
       "w_addr": 14000,
       "logic_expression": "power_cb",
-      "logic_description": "非工作通电时间 - 总电源断路器",
+      "logic_description": "非工作通电时间 - 总电源断路器闭合",
       "description": "总断路器闭合时计时"
     },
     {
@@ -27,109 +27,123 @@
       "device_type": "POWER",
       "w_addr": 14004,
       "logic_expression": "power_km",
-      "logic_description": "工作通电时间 - 总电源接触器",
-      "description": "总接触器闭合时计时"
+      "logic_description": "工作通电时间 - 本机工作中继(整机通电)",
+      "description": "本机工作中继得电时计时(总接触器闭合)"
     },
     {
-      "service_id": "HOIST1",
-      "name": "起升1运行时间",
-      "device_type": "HOIST",
+      "service_id": "BELT",
+      "name": "皮带机运行时间",
+      "device_type": "CONVEYOR",
       "w_addr": 14008,
-      "logic_expression": "hoist1_run AND NOT travel_op",
-      "logic_description": "起升1运行时间 - 支持变频器运行信号",
-      "description": "起升1运行时，且不在行走工况下"
+      "logic_expression": "belt_run",
+      "logic_description": "皮带机运行时间 - 皮带运行输出中继",
+      "description": "皮带机构运行时计时"
     },
     {
-      "service_id": "HOIST2",
-      "name": "起升2运行时间",
-      "device_type": "HOIST",
+      "service_id": "BOOM",
+      "name": "臂架伸缩运行时间",
+      "device_type": "BOOM",
       "w_addr": 14012,
-      "logic_expression": "hoist2_run AND NOT travel_op",
-      "logic_description": "起升2运行时间 - 开闭变频器运行信号",
-      "description": "起升2运行时，且不在行走工况下"
+      "logic_expression": "boom_run",
+      "logic_description": "臂架伸缩运行时间 - 臂架伸缩变频器运行中继",
+      "description": "臂架伸缩机构运行时计时"
     },
     {
       "service_id": "LUFF",
-      "name": "变幅运行时间",
+      "name": "臂架俯仰运行时间",
       "device_type": "LUFF",
       "w_addr": 14016,
       "logic_expression": "luff_run_down OR luff_run_up",
-      "logic_description": "变幅运行时间 - 变幅制变频器运行信号",
-      "description": "变幅机构运行时计时"
+      "logic_description": "臂架俯仰运行时间 - 俯操作 OR 仰操作",
+      "description": "臂架俯仰机构运行时计时"
     },
     {
       "service_id": "SLEW",
       "name": "旋转运行时间",
       "device_type": "SLEW",
       "w_addr": 14020,
-      "logic_expression": "slew_run1 OR slew_run2",
-      "logic_description": "旋转运行时间 - 旋转1变频器运行信号 OR 旋转2变频器运行信号",
-      "description": "旋转1或旋转2运行时计时"
+      "logic_expression": "slew_run",
+      "logic_description": "旋转运行时间 - 旋转接触器闭合(主回路有电=运行中)",
+      "description": "旋转机构运行时计时(接触器闭合=变频器主回路接通)"
     },
     {
       "service_id": "MOVE",
       "name": "行走运行时间",
       "device_type": "MOVE",
       "w_addr": 14024,
-      "logic_expression": "travel_op AND (slew_run1 OR slew_run2)",
-      "logic_description": "行走运行时间 - ( 旋转1变频器运行信号 OR 旋转2变频器运行信号 ) AND  行走工况信号",
-      "description": "行走工况下，且旋转1或旋转2机构在运行时计时"
+      "logic_expression": "(joy_l OR joy_r) AND NOT chute_sel",
+      "logic_description": "行走运行时间 - 操纵杆有动作 且 行走溜筒切换=0(行走模式)",
+      "description": "大车行走机构运行时计时(操纵杆左/右 + 切换开关=行走)"
+    },
+    {
+      "service_id": "CHUTE",
+      "name": "溜筒伸缩运行时间",
+      "device_type": "CHUTE",
+      "w_addr": 14500,
+      "logic_expression": "(joy_l OR joy_r) AND chute_sel",
+      "logic_description": "溜筒伸缩运行时间 - 操纵杆有动作 且 行走溜筒切换=1(溜筒模式)",
+      "description": "溜筒伸缩机构运行时计时(操纵杆伸/缩 + 切换开关=溜筒)"
     },
     {
       "service_id": "WORKt",
       "name": "作业台时",
       "device_type": "WORK",
       "w_addr": 14028,
-      "logic_expression": "hoist1_run OR hoist2_run OR luff_run_down OR luff_run_up OR slew_run1 OR slew_run2",
-      "logic_description": "作业台时 - 支持变频器运行信号 OR 开闭变频器运行信号 OR 变幅运行 OR 旋转1或旋转2机构运行",
-      "description": "任何作业机构（起升、变幅、旋转）运行时计时"
+      "logic_expression": "belt_run OR boom_run OR luff_run_down OR luff_run_up OR slew_run OR ((joy_l OR joy_r) AND NOT chute_sel) OR ((joy_l OR joy_r) AND chute_sel)",
+      "logic_description": "作业台时 - 任一机构运行(含行走/溜筒共用操纵杆的两种模式)",
+      "description": "任何作业机构运行时计时"
     }
   ],
   "signal_configs": {
     "power_cb": {
-      "addr": 3017,
+      "addr": 3026,
       "bit": 0,
       "description": "总电源断路器"
     },
     "power_km": {
-      "addr": 3017,
+      "addr": 3100,
+      "bit": 1,
+      "description": "本机工作中继"
+    },
+    "belt_run": {
+      "addr": 3100,
       "bit": 4,
-      "description": "总电源接触器"
+      "description": "皮带运行"
     },
-    "hoist1_run": {
-      "addr": 3001,
-      "bit": 7,
-      "description": "支持变频器运行信号"
-    },
-    "hoist2_run": {
-      "addr": 3003,
-      "bit": 7,
-      "description": "开闭变频器运行信号"
+    "boom_run": {
+      "addr": 3101,
+      "bit": 1,
+      "description": "臂架伸缩变频器运行中继"
     },
     "luff_run_up": {
-      "addr": 3009,
-      "bit": 1,
-      "description": "增幅运行信号"
-    },
-     "luff_run_down": {
-      "addr": 3009,
-      "bit": 2,
-      "description": "减幅运行信号"
-    },   
-    "slew_run1": {
-      "addr": 3007,
-      "bit": 1,
-      "description": "旋转1变频器运行信号"
-    },
-    "slew_run2": {
-      "addr": 3007,
-      "bit": 2,
-      "description": "旋转2变频器运行信号"
-    },    
-    "travel_op": {
-      "addr": 3000,
+      "addr": 3005,
       "bit": 7,
-      "description": "行走工况信号"
+      "description": "仰操作"
+    },
+    "luff_run_down": {
+      "addr": 3005,
+      "bit": 6,
+      "description": "俯操作"
+    },
+    "slew_run": {
+      "addr": 3024,
+      "bit": 7,
+      "description": "旋转接触器"
+    },
+    "joy_l": {
+      "addr": 3002,
+      "bit": 1,
+      "description": "大车左行/溜筒伸档"
+    },
+    "joy_r": {
+      "addr": 3002,
+      "bit": 2,
+      "description": "大车右行/溜筒缩档"
+    },
+    "chute_sel": {
+      "addr": 3003,
+      "bit": 5,
+      "description": "行走溜筒切换"
     }
   },
   "data_persistence": {

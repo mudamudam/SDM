@@ -1,6 +1,6 @@
 {
   "modbus_connection": {
-    "device_ip": "10.20.164.15",
+    "device_ip": "191.166.17.20",
     "device_port": 502,
     "timeout": 5
   },

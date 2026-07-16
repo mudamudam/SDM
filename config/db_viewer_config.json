@@ -1,5 +1,5 @@
 {
-    "host": "10.20.164.16",
+    "host": "191.166.17.20",
     "port": 5000,
     "db_path": "SDM_DATA.db",
     "refresh_interval": 3,

@@ -2,7 +2,7 @@
   "CT1_Device_Health": 1,
   "CT2_Device_Efficiency": 1,
   "CT4_daily_energy": 1,
-  "CYCLE": 1,
+  "CYCLE": 0,
   "db_web_viewer": 1,
   "start_order": [
     "CT1_Device_Health",
@@ -12,7 +12,7 @@
     "db_web_viewer"
   ],
   "modbus": {
-    "ip": "10.20.164.15",
+    "ip": "191.166.17.20",
     "port": 502
   }
 }

@@ -1,6 +1,6 @@
 {
   "config": {
-    "modbus_ip": "10.20.164.15",
+    "modbus_ip": "191.166.17.20",
     "modbus_port": 502,
     "db_path": "SDM_DATA.db"
   },
