@@ -5,6 +5,30 @@
 
 ---
 
+## ⭐ 执行记录（2026-09-30 已完成首次上传）
+
+| 项 | 实际值 |
+|---|---|
+| 远程仓库 | `https://github.com/mudamudam/SDM`（已存在，含 main、ZhenJiang_Ship_Loader 分支） |
+| SDM 所在分支 | `master`（作为新分支推入，未动仓库原有内容） |
+| 首次提交 | `fa782eb` SDM 原型机首版（46 个文件） |
+| 已排除 | SDM_DATA.db*、日志、__pycache__、.idea、.serena、CYCLE/cycle.log*、**含真实密码的 config/redis_config.json** |
+| 已上传的配置模板 | `config/redis_config.example.json`（password 留空） |
+| 本地分支跟踪 | master → origin/master |
+
+日常更新：
+
+```powershell
+git add .
+git commit -m "改动描述"
+git push          # 已跟踪 origin/master，直接推即可
+```
+
+> 注：仓库默认分支是 main（原有内容），查看 SDM 代码需在 GitHub 页面左上角切换到 `master` 分支。
+> 如想把 master 设为默认分支：GitHub 仓库 → Settings → Branches 中切换。
+
+---
+
 ## 一、参考仓库的关键信息
 
 | 项目 | 值 |
@@ -128,6 +152,40 @@ git status                # 核对变更
 git commit -m "本次改动的描述"
 git push
 ```
+
+---
+
+## 五·一、分支常用操作
+
+```powershell
+# ---- 查看 ----
+git branch                # 查看本地分支（* 标记当前所在分支）
+git branch -a             # 查看本地 + 远程所有分支
+git remote -v             # 确认当前文件夹连的是哪个远程仓库
+
+# ---- 创建并切换到新分支（如开新版本开发） ----
+git switch -c 1001_v2     # 新建分支 1001_v2 并切换过去（-c = create）
+git checkout -b 1001_v2   # 旧写法，效果相同
+
+# ---- 在分支之间切换 ----
+git switch master         # 切回 master（切换后整个文件夹的文件会变成该分支的内容）
+git switch 1001_v2        # 再切回开发分支
+
+# ---- 新分支首次推送（建立远程跟踪） ----
+git push -u origin 1001_v2
+
+# ---- 分支开发完成后，合并回 master ----
+git switch master         # 先切回 master
+git merge 1001_v2         # 把开发分支的改动合并进来
+git push                  # 推送更新
+git branch -d 1001_v2     # 删除已合并的本地分支（可选）
+
+# ---- 删除远程分支（慎用） ----
+git push origin --delete 1001_v2
+```
+
+> 记忆要点：`switch` 管"去哪条分支"，`push -u origin 分支名` 管"把新分支第一次挂到远程"。
+> 只有第一次推送某分支需要 `-u`，之后直接 `git push`。
 
 ---
 
