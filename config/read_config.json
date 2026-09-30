@@ -1,0 +1,17 @@
+{
+    "sdk": {
+        "lib_path": "./libpmitmsapi.so"
+    },
+    "modbus": {
+        "ip": "192.162.22.55",
+        "port": 502,
+        "byte_order": "big",
+        "float_format": "standard"
+    },
+    "defaults": {
+        "address": 3232,
+        "length": 1,
+        "bit_position": 4,
+        "bit_count": 8
+    }
+}

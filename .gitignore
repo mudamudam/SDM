@@ -1,0 +1,27 @@
+# 数据库与运行时数据
+SDM_DATA.db
+SDM_DATA.db-shm
+SDM_DATA.db-wal
+config/store/
+config/load_*.json
+config/total.json
+
+# 日志
+log/
+sdm.log
+CYCLE/cycle.log*
+
+# AI 工具目录
+.serena/
+
+# Python 运行产物
+__pycache__/
+*.pyc
+
+# IDE / 工具
+.idea/
+.zcode/
+*.bak
+
+# 含密码的连接配置（重要！）
+config/redis_config.json

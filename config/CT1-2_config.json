@@ -1,0 +1,143 @@
+{
+  "modbus_connection": {
+    "device_ip": "192.162.22.55",
+    "device_port": 502,
+    "timeout": 5
+  },
+  "logging": {
+    "log_file": "log/CT1.log",
+    "log_level": "INFO",
+    "max_bytes": 512000,
+    "flush_interval": 60,
+    "backup_count": 0
+  },
+  "mechanisms": [
+    {
+      "service_id": "fPOWERt",
+      "name": "非工作通电时间",
+      "device_type": "POWER",
+      "w_addr": 13800,
+      "logic_expression": "power_cb",
+      "logic_description": "非工作通电时间 - 总断路器信号",
+      "description": "总断路器闭合时计时"
+    },
+    {
+      "service_id": "tPOWERt",
+      "name": "工作通电时间",
+      "device_type": "POWER",
+      "w_addr": 13804,
+      "logic_expression": "power_km",
+      "logic_description": "工作通电时间 - 总接触器信号",
+      "description": "总接触器闭合时计时"
+    },
+    {
+      "service_id": "HOIST1",
+      "name": "起升1运行时间",
+      "device_type": "HOIST",
+      "w_addr": 13808,
+      "logic_expression": "hoist1_run AND NOT travel_op",
+      "logic_description": "起升1运行时间 - 起升1变频器运行信号",
+      "description": "起升1运行时，且不在行走工况下"
+    },
+    {
+      "service_id": "HOIST2",
+      "name": "起升2运行时间",
+      "device_type": "HOIST",
+      "w_addr": 13812,
+      "logic_expression": "hoist2_run AND NOT travel_op",
+      "logic_description": "起升2运行时间 - 起升2变频器运行信号",
+      "description": "起升2运行时，且不在行走工况下"
+    },
+    {
+      "service_id": "LUFF",
+      "name": "变幅运行时间",
+      "device_type": "LUFF",
+      "w_addr": 13816,
+      "logic_expression": "luff_run",
+      "logic_description": "变幅运行时间 - 变幅制变频器运行信号",
+      "description": "变幅机构运行时计时"
+    },
+    {
+      "service_id": "SLEW",
+      "name": "旋转运行时间",
+      "device_type": "SLEW",
+      "w_addr": 13820,
+      "logic_expression": "slew_run1 OR slew_run2",
+      "logic_description": "旋转运行时间 - 旋转大车1变频器运行信号 OR 旋转大车2变频器运行信号",
+      "description": "旋转大车1或旋转大车2运行时计时"
+    },
+    {
+      "service_id": "MOVE",
+      "name": "行走运行时间",
+      "device_type": "MOVE",
+      "w_addr": 13824,
+      "logic_expression": "travel_op AND (slew_run1 OR slew_run2)",
+      "logic_description": "行走运行时间 - ( 旋转大车1变频器运行信号 OR 旋转大车2变频器运行信号 ) AND  行走工况信号",
+      "description": "行走工况下，且旋转机构在运行时计时"
+    },
+    {
+      "service_id": "WORKt",
+      "name": "作业台时",
+      "device_type": "WORK",
+      "w_addr": 13828,
+      "logic_expression": "hoist1_run OR hoist2_run OR luff_run OR slew_run1 OR slew_run2",
+      "logic_description": "作业台时 - 起升1运行 OR 起升2运行 OR 变幅运行 OR 旋转运行",
+      "description": "任何作业机构（起升、变幅、旋转）运行时计时"
+    }
+  ],
+  "signal_configs": {
+    "power_cb": {
+      "addr": 3010,
+      "bit": 2,
+      "description": "总断路器"
+    },
+    "power_km": {
+      "addr": 3011,
+      "bit": 3,
+      "description": "总接触器"
+    },
+    "hoist1_run": {
+      "addr": 3000,
+      "bit": 7,
+      "description": "起升1变频器运行信号"
+    },
+    "hoist2_run": {
+      "addr": 3002,
+      "bit": 7,
+      "description": "起升2变频器运行信号"
+    },
+    "luff_run": {
+      "addr": 3004,
+      "bit": 6,
+      "description": "变幅制变频器运行信号"
+    },
+    "slew_run1": {
+      "addr": 3006,
+      "bit": 6,
+      "description": "旋转大车1变频器运行信号"
+    },
+    "slew_run2": {
+      "addr": 3008,
+      "bit": 6,
+      "description": "旋转大车2变频器运行信号"
+    },    
+    "travel_op": {
+      "addr": 3024,
+      "bit": 4,
+      "description": "行走工况信号"
+    },
+    "travel_km": {
+      "addr": 3024,
+      "bit": 5,
+      "description": "行走接触器信号"
+    }
+  },
+  "data_persistence": {
+    "save_interval": 1,
+    "status_log_interval": 60
+  },
+  "database": {
+    "db_path": "SDM_DATA.db",
+    "use_database": true
+  }
+}

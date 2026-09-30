@@ -1,0 +1,16 @@
+{
+  "CT1_Device_Health": 1,
+  "CT2_Device_Efficiency": 1,
+  "CT4_daily_energy": 1,
+  "CYCLE": 1,
+  "start_order": [
+    "CT1_Device_Health",
+    "CYCLE",
+    "CT2_Device_Efficiency",
+    "CT4_daily_energy"
+  ],
+  "modbus": {
+    "ip": "192.162.22.55",
+    "port": 502
+  }
+}

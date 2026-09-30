@@ -1,0 +1,1049 @@
+{
+  "config": {
+    "modbus_ip": "192.162.22.55",
+    "modbus_port": 502,
+    "db_path": "SDM_DATA.db"
+  },
+  "services": {
+    "CB1": {
+      "type": "CB",
+      "name": "起升1变频器断路器",
+      "r_addr": 3000,
+      "w_caddr": 13000,
+      "w_taddr": 13004,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "CB2": {
+      "type": "CB",
+      "name": "起升1风机断路器",
+      "r_addr": 3000,
+      "w_caddr": 13008,
+      "w_taddr": 13012,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "KM1": {
+      "type": "KM",
+      "name": "起升1电机运行接触器",
+      "r_addr": 3000,
+      "w_caddr": 13016,
+      "w_taddr": 13020,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "KM2": {
+      "type": "KM",
+      "name": "起升1风机接触器",
+      "r_addr": 3000,
+      "w_caddr": 13024,
+      "w_taddr": 13028,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "KM3": {
+      "type": "KM",
+      "name": "起升1制动器接触器1",
+      "r_addr": 3000,
+      "w_caddr": 13032,
+      "w_taddr": 13036,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "KM4": {
+      "type": "KM",
+      "name": "起升1制动器接触器2",
+      "r_addr": 3000,
+      "w_caddr": 13040,
+      "w_taddr": 13044,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "CB3": {
+      "type": "CB",
+      "name": "起升1制动器断路器",
+      "r_addr": 3001,
+      "w_caddr": 13048,
+      "w_taddr": 13052,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "CB4": {
+      "type": "CB",
+      "name": "起升2变频器断路器",
+      "r_addr": 3002,
+      "w_caddr": 13056,
+      "w_taddr": 13060,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "CB5": {
+      "type": "CB",
+      "name": "起升2风机断路器",
+      "r_addr": 3002,
+      "w_caddr": 13064,
+      "w_taddr": 13068,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "CB6": {
+      "type": "CB",
+      "name": "起升2制动器断路器",
+      "r_addr": 3002,
+      "w_caddr": 13072,
+      "w_taddr": 13076,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "KM5": {
+      "type": "KM",
+      "name": "起升2风机接触器",
+      "r_addr": 3002,
+      "w_caddr": 13080,
+      "w_taddr": 13084,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "KM6": {
+      "type": "KM",
+      "name": "起升2制动器接触器1",
+      "r_addr": 3002,
+      "w_caddr": 13088,
+      "w_taddr": 13092,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "KM7": {
+      "type": "KM",
+      "name": "起升2制动器接触器2",
+      "r_addr": 3002,
+      "w_caddr": 13096,
+      "w_taddr": 13100,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "KM8": {
+      "type": "KM",
+      "name": "起升2电机运行接触器",
+      "r_addr": 3003,
+      "w_caddr": 13104,
+      "w_taddr": 13108,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "CB7": {
+      "type": "CB",
+      "name": "变幅变频器断路器",
+      "r_addr": 3004,
+      "w_caddr": 13112,
+      "w_taddr": 13116,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "CB8": {
+      "type": "CB",
+      "name": "变幅风机断路器",
+      "r_addr": 3004,
+      "w_caddr": 13120,
+      "w_taddr": 13124,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "KM9": {
+      "type": "KM",
+      "name": "变幅风机接触器",
+      "r_addr": 3004,
+      "w_caddr": 13128,
+      "w_taddr": 13132,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "KM10": {
+      "type": "KM",
+      "name": "变幅制动器接触器1",
+      "r_addr": 3004,
+      "w_caddr": 13136,
+      "w_taddr": 13140,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "CB9": {
+      "type": "CB",
+      "name": "变幅制动器断路器",
+      "r_addr": 3004,
+      "w_caddr": 13144,
+      "w_taddr": 13148,
+      "trigger_condition": {
+        "active_bits": [
+          7
+        ]
+      },
+      "bit": 7
+    },
+    "KM11": {
+      "type": "KM",
+      "name": "变幅制动器接触器2",
+      "r_addr": 3005,
+      "w_caddr": 13152,
+      "w_taddr": 13156,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "KM12": {
+      "type": "KM",
+      "name": "行走电机运行接触器1",
+      "r_addr": 3005,
+      "w_caddr": 13160,
+      "w_taddr": 13164,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "KM13": {
+      "type": "KM",
+      "name": "行走电机运行接触器2",
+      "r_addr": 3005,
+      "w_caddr": 13168,
+      "w_taddr": 13172,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "CB10": {
+      "type": "CB",
+      "name": "旋转1变频器断路器",
+      "r_addr": 3006,
+      "w_caddr": 13176,
+      "w_taddr": 13180,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "CB11": {
+      "type": "CB",
+      "name": "旋转风机1断路器",
+      "r_addr": 3006,
+      "w_caddr": 13184,
+      "w_taddr": 13188,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "KM14": {
+      "type": "KM",
+      "name": "旋转风机1接触器",
+      "r_addr": 3006,
+      "w_caddr": 13192,
+      "w_taddr": 13196,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "CB12": {
+      "type": "CB",
+      "name": "旋转变频制动电源断路器",
+      "r_addr": 3006,
+      "w_caddr": 13200,
+      "w_taddr": 13204,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "CB13": {
+      "type": "CB",
+      "name": "旋转2变频器断路器",
+      "r_addr": 3008,
+      "w_caddr": 13208,
+      "w_taddr": 13212,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "CB14": {
+      "type": "CB",
+      "name": "旋转风机2断路器",
+      "r_addr": 3008,
+      "w_caddr": 13216,
+      "w_taddr": 13220,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "KM15": {
+      "type": "KM",
+      "name": "旋转风机2接触器",
+      "r_addr": 3008,
+      "w_caddr": 13224,
+      "w_taddr": 13228,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "CB15": {
+      "type": "CB",
+      "name": "机上照明电源断路器",
+      "r_addr": 3010,
+      "w_caddr": 13232,
+      "w_taddr": 13236,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "CB16": {
+      "type": "CB",
+      "name": "总控制电源断路器",
+      "r_addr": 3010,
+      "w_caddr": 13240,
+      "w_taddr": 13244,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "CB17": {
+      "type": "CB",
+      "name": "机上辅助机构电源断路器",
+      "r_addr": 3010,
+      "w_caddr": 13248,
+      "w_taddr": 13252,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "CB18": {
+      "type": "CB",
+      "name": "机上总断路器反馈",
+      "r_addr": 3010,
+      "w_caddr": 13256,
+      "w_taddr": 13260,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "CB19": {
+      "type": "CB",
+      "name": "主控电源断路器",
+      "r_addr": 3010,
+      "w_caddr": 13264,
+      "w_taddr": 13268,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "CB20": {
+      "type": "CB",
+      "name": "超负荷电源断路器反馈",
+      "r_addr": 3010,
+      "w_caddr": 13272,
+      "w_taddr": 13276,
+      "trigger_condition": {
+        "active_bits": [
+          7
+        ]
+      },
+      "bit": 7
+    },
+    "CB21": {
+      "type": "CB",
+      "name": "超级储能电源断路器反馈",
+      "r_addr": 3011,
+      "w_caddr": 13280,
+      "w_taddr": 13284,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "CB22": {
+      "type": "CB",
+      "name": "风速仪电源断路器反馈",
+      "r_addr": 3011,
+      "w_caddr": 13288,
+      "w_taddr": 13292,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "CB23": {
+      "type": "CB",
+      "name": "振动监测电源断路器",
+      "r_addr": 3011,
+      "w_caddr": 13296,
+      "w_taddr": 13300,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "KM16": {
+      "type": "KM",
+      "name": "总接触器",
+      "r_addr": 3011,
+      "w_caddr": 13304,
+      "w_taddr": 13308,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "KM17": {
+      "type": "KM",
+      "name": "应急储能模式接触器总信号",
+      "r_addr": 3013,
+      "w_caddr": 13312,
+      "w_taddr": 13316,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "KM18": {
+      "type": "KM",
+      "name": "正常储能模式接触器总信号",
+      "r_addr": 3013,
+      "w_caddr": 13320,
+      "w_taddr": 13324,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "KM19": {
+      "type": "KM",
+      "name": "电气房空调1接触器",
+      "r_addr": 3017,
+      "w_caddr": 13328,
+      "w_taddr": 13332,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "KM20": {
+      "type": "KM",
+      "name": "电气房空调2接触器",
+      "r_addr": 3017,
+      "w_caddr": 13336,
+      "w_taddr": 13340,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "KM21": {
+      "type": "KM",
+      "name": "人字架空调接触器",
+      "r_addr": 3017,
+      "w_caddr": 13344,
+      "w_taddr": 13348,
+      "trigger_condition": {
+        "active_bits": [
+          6
+        ]
+      },
+      "bit": 6
+    },
+    "KM22": {
+      "type": "KM",
+      "name": "柜内风扇电源接触器",
+      "r_addr": 3018,
+      "w_caddr": 13352,
+      "w_taddr": 13356,
+      "trigger_condition": {
+        "active_bits": [
+          6
+        ]
+      },
+      "bit": 6
+    },
+    "KM23": {
+      "type": "KM",
+      "name": "电机加热器电源接触器",
+      "r_addr": 3018,
+      "w_caddr": 13360,
+      "w_taddr": 13364,
+      "trigger_condition": {
+        "active_bits": [
+          7
+        ]
+      },
+      "bit": 7
+    },
+    "KM24": {
+      "type": "KM",
+      "name": "旋转电动锚定正转接触器",
+      "r_addr": 3019,
+      "w_caddr": 13368,
+      "w_taddr": 13372,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "KM25": {
+      "type": "KM",
+      "name": "旋转电动锚定反转接触器",
+      "r_addr": 3019,
+      "w_caddr": 13376,
+      "w_taddr": 13380,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "KM26": {
+      "type": "KM",
+      "name": "机房照明接触器反馈",
+      "r_addr": 3019,
+      "w_caddr": 13384,
+      "w_taddr": 13388,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "KM27": {
+      "type": "KM",
+      "name": "电气房照明接触器反馈",
+      "r_addr": 3019,
+      "w_caddr": 13392,
+      "w_taddr": 13396,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "KM28": {
+      "type": "KM",
+      "name": "人字架照明接触器反馈",
+      "r_addr": 3019,
+      "w_caddr": 13400,
+      "w_taddr": 13404,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "KM29": {
+      "type": "KM",
+      "name": "象鼻梁照明接触器反馈",
+      "r_addr": 3019,
+      "w_caddr": 13408,
+      "w_taddr": 13412,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "KM30": {
+      "type": "KM",
+      "name": "转盘前照明接触器",
+      "r_addr": 3021,
+      "w_caddr": 13416,
+      "w_taddr": 13420,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "KM31": {
+      "type": "KM",
+      "name": "变幅照明接触器",
+      "r_addr": 3021,
+      "w_caddr": 13424,
+      "w_taddr": 13428,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "KM32": {
+      "type": "KM",
+      "name": "机上步道灯照明接触器",
+      "r_addr": 3021,
+      "w_caddr": 13432,
+      "w_taddr": 13436,
+      "trigger_condition": {
+        "active_bits": [
+          6
+        ]
+      },
+      "bit": 6
+    },
+    "CB24": {
+      "type": "CB",
+      "name": "起升跳槽光电限位电源断路器",
+      "r_addr": 3023,
+      "w_caddr": 13440,
+      "w_taddr": 13444,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "CB25": {
+      "type": "CB",
+      "name": "分贝仪/温湿度电源断路器",
+      "r_addr": 3023,
+      "w_caddr": 13448,
+      "w_taddr": 13452,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "CB26": {
+      "type": "CB",
+      "name": "烟雾报警器电源断路器",
+      "r_addr": 3023,
+      "w_caddr": 13456,
+      "w_taddr": 13460,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "KM33": {
+      "type": "KM",
+      "name": "行走机构总接触器",
+      "r_addr": 3034,
+      "w_caddr": 13464,
+      "w_taddr": 13468,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "KM34": {
+      "type": "KM",
+      "name": "行走制动器接触器",
+      "r_addr": 3034,
+      "w_caddr": 13472,
+      "w_taddr": 13476,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "CB27": {
+      "type": "CB",
+      "name": "机下上机总断路器反馈",
+      "r_addr": 3034,
+      "w_caddr": 13480,
+      "w_taddr": 13484,
+      "trigger_condition": {
+        "active_bits": [
+          5
+        ]
+      },
+      "bit": 5
+    },
+    "KM35": {
+      "type": "KM",
+      "name": "电缆卷筒电机总接触器",
+      "r_addr": 3035,
+      "w_caddr": 13488,
+      "w_taddr": 13492,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "KM36": {
+      "type": "KM",
+      "name": "行走锚定正转接触器",
+      "r_addr": 3035,
+      "w_caddr": 13496,
+      "w_taddr": 13500,
+      "trigger_condition": {
+        "active_bits": [
+          6
+        ]
+      },
+      "bit": 6
+    },
+    "KM37": {
+      "type": "KM",
+      "name": "行走锚定反转接触器",
+      "r_addr": 3035,
+      "w_caddr": 13504,
+      "w_taddr": 13508,
+      "trigger_condition": {
+        "active_bits": [
+          7
+        ]
+      },
+      "bit": 7
+    },
+    "KM38": {
+      "type": "KM",
+      "name": "行走电动夹轮器接触器",
+      "r_addr": 3037,
+      "w_caddr": 13512,
+      "w_taddr": 13516,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "CB28": {
+      "type": "CB",
+      "name": "行走锚定电动推杆断路器",
+      "r_addr": 3038,
+      "w_caddr": 13520,
+      "w_taddr": 13524,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "CB29": {
+      "type": "CB",
+      "name": "行走夹轮器断路器",
+      "r_addr": 3038,
+      "w_caddr": 13528,
+      "w_taddr": 13532,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "CB30": {
+      "type": "CB",
+      "name": "行走电缆卷筒断路器",
+      "r_addr": 3038,
+      "w_caddr": 13536,
+      "w_taddr": 13540,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "CB31": {
+      "type": "CB",
+      "name": "行走制动器断路器",
+      "r_addr": 3038,
+      "w_caddr": 13544,
+      "w_taddr": 13548,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "CB32": {
+      "type": "CB",
+      "name": "大车激光雷达电源断路器",
+      "r_addr": 3038,
+      "w_caddr": 13552,
+      "w_taddr": 13556,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    },
+    "CB33": {
+      "type": "CB",
+      "name": "起升1制动器打开限位1",
+      "r_addr": 3001,
+      "w_caddr": 13600,
+      "w_taddr": 13604,
+      "trigger_condition": {
+        "active_bits": [
+          6
+        ]
+      },
+      "bit": 6
+    },
+    "CB34": {
+      "type": "CB",
+      "name": "起升1制动器打开限位2",
+      "r_addr": 3001,
+      "w_caddr": 13608,
+      "w_taddr": 13612,
+      "trigger_condition": {
+        "active_bits": [
+          7
+        ]
+      },
+      "bit": 7
+    },
+    "CB35": {
+      "type": "CB",
+      "name": "起升2制动器打开限位1",
+      "r_addr": 3003,
+      "w_caddr": 13616,
+      "w_taddr": 13620,
+      "trigger_condition": {
+        "active_bits": [
+          6
+        ]
+      },
+      "bit": 6
+    },
+    "CB36": {
+      "type": "CB",
+      "name": "起升2制动器打开限位2",
+      "r_addr": 3003,
+      "w_caddr": 13624,
+      "w_taddr": 13628,
+      "trigger_condition": {
+        "active_bits": [
+          7
+        ]
+      },
+      "bit": 7
+    },
+    "CB37": {
+      "type": "CB",
+      "name": "变幅接触器限位",
+      "r_addr": 3005,
+      "w_caddr": 13632,
+      "w_taddr": 13636,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "KM39": {
+      "type": "KM",
+      "name": "门架内照明接触器",
+      "r_addr": 3040,
+      "w_caddr": 13560,
+      "w_taddr": 13564,
+      "trigger_condition": {
+        "active_bits": [
+          0
+        ]
+      },
+      "bit": 0
+    },
+    "KM40": {
+      "type": "KM",
+      "name": "圆筒内照明接触器",
+      "r_addr": 3040,
+      "w_caddr": 13568,
+      "w_taddr": 13572,
+      "trigger_condition": {
+        "active_bits": [
+          1
+        ]
+      },
+      "bit": 1
+    },
+    "KM41": {
+      "type": "KM",
+      "name": "横梁上照明接触器",
+      "r_addr": 3040,
+      "w_caddr": 13576,
+      "w_taddr": 13580,
+      "trigger_condition": {
+        "active_bits": [
+          2
+        ]
+      },
+      "bit": 2
+    },
+    "KM42": {
+      "type": "KM",
+      "name": "行走照明接触器反馈",
+      "r_addr": 3040,
+      "w_caddr": 13584,
+      "w_taddr": 13588,
+      "trigger_condition": {
+        "active_bits": [
+          3
+        ]
+      },
+      "bit": 3
+    },
+    "KM43": {
+      "type": "KM",
+      "name": "机下梯子/圆平台照明接触器",
+      "r_addr": 3040,
+      "w_caddr": 13592,
+      "w_taddr": 13596,
+      "trigger_condition": {
+        "active_bits": [
+          4
+        ]
+      },
+      "bit": 4
+    }
+  }
+}

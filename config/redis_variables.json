@@ -1,0 +1,53 @@
+{
+    "variables": {
+        "test_Uint32": {
+            "key": "test_write_demo",
+            "type": "int",
+            "default": null,
+            "desc": "测试变量：无符号32位整数（192.162.30.240 db0 根级key）"
+        },
+        "write_demo": {
+            "key": "test_write_demo",
+            "type": "int",
+            "default": 0,
+            "write_value": 8888,
+            "desc": "新建key写入演示（write_value 为软编码的写入值）"
+        },
+        "hoist1_run_time": {
+            "key": "CT1:HOIST1:run_time",
+            "type": "float",
+            "default": 0.0,
+            "desc": "起升1运行时间"
+        },
+        "hoist2_run_time": {
+            "key": "CT1:HOIST2:run_time",
+            "type": "float",
+            "default": 0.0,
+            "desc": "起升2运行时间"
+        },
+        "power_active": {
+            "key": "CT4:POWER:active",
+            "type": "float",
+            "default": 0.0,
+            "desc": "有功功率"
+        },
+        "daily_energy": {
+            "key": "CT4:ENERGY:daily",
+            "type": "float",
+            "default": 0.0,
+            "desc": "当日累计电量"
+        },
+        "cycle_count": {
+            "key": "CYCLE:STATS:cycle_count",
+            "type": "int",
+            "default": 0,
+            "desc": "抓斗循环次数"
+        },
+        "last_cycle_info": {
+            "key": "CYCLE:STATS:last_cycle",
+            "type": "json",
+            "default": null,
+            "desc": "最近一次循环信息"
+        }
+    }
+}

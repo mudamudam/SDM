@@ -1,0 +1,89 @@
+# SDM - Stayble 项目Python环境需求
+# 生成日期: 2026-01-20
+# 项目类型: 工业自动化/设备监控系统
+
+# ============================================
+# 核心依赖说明
+# ============================================
+# 本项目主要使用Python标准库
+# 项目包含自定义的Modbus TCP通信实现和SDK通信模块
+
+# ============================================
+# 第三方依赖
+# ============================================
+redis>=4.0
+# 用于 redis_communication/ 模块与 Redis 数据库通信
+# 安装: pip install redis
+
+# ============================================
+# Python版本要求
+# ============================================
+# Python >= 3.7
+# 推荐使用 Python 3.8+
+
+# ============================================
+# 标准库依赖（自动包含在Python中）
+# ============================================
+# 以下标准库模块在项目中被使用：
+# json, sqlite3, socket, struct, threading, multiprocessing, ctypes,
+# os, time, datetime, logging, signal, importlib, pathlib, tempfile,
+# shutil, collections, typing, traceback, stat, sys
+
+# ============================================
+# 系统依赖（非Python包）
+# ============================================
+# 1. SQLite3数据库（Python标准库自带）
+# 2. 网络连接能力（用于Modbus TCP通信）
+# 3. 文件系统读写权限
+
+# ============================================
+# 硬件/平台要求
+# ============================================
+# 1. 支持ARM架构（基于libpmitmsapi.so文件判断）
+# 2. 网络接口（用于Modbus通信）
+# 3. 足够的磁盘空间用于数据库和日志文件
+
+# ============================================
+# 安装说明
+# ============================================
+# 1. 确保Python 3.7+已安装
+#    - Windows: 从python.org下载安装
+#    - Linux: sudo apt-get install python3 (Ubuntu/Debian)
+# 2. 安装第三方包: pip install redis
+# 3. 确保系统有网络连接能力
+# 4. 确保有文件系统读写权限
+
+# ============================================
+# 验证安装
+# ============================================
+# 运行以下命令验证环境：
+# Windows/Linux通用:
+# python --version 或 python3 --version
+# python -c "import json, sqlite3, socket, struct, threading, multiprocessing, ctypes, os, time, datetime, logging"
+
+# Linux特定:
+# python3 --version
+# python3 -c "import json, sqlite3, socket, struct, threading, multiprocessing, ctypes, os, time, datetime, logging"
+
+# ============================================
+# 项目结构说明
+# ============================================
+# 主要模块：
+# - sdm_server.py: 主服务器程序
+# - CT1_Device_Health.py: 设备健康监控
+# - CT2_Device_Efficiency.py: 设备效率计算（整合CT3和CT5）
+# - CT4_daily_energy.py: 日能耗统计
+# - CYCLE/weighing_state_machine.py: 抓斗作业循环统计
+# - Modbus_edge_communication.py: Modbus通信模块
+
+# 配置文件目录：config/
+# 日志目录：log/
+# 数据库文件：SDM_DATA.db
+
+# ============================================
+# 运行说明
+# ============================================
+# 启动主服务器：
+# python sdm_server.py
+
+# 各模块可独立运行，具体参考各模块文档

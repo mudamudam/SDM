@@ -1,0 +1,14 @@
+{
+    "redis": {
+        "host": "192.162.30.240",
+        "port": 6379,
+        "password": "",
+        "db": 0,
+        "key_prefix": "",
+        "protocol": 2,
+        "socket_timeout": 5,
+        "socket_connect_timeout": 3,
+        "max_retry": 3,
+        "retry_delay": 0.5
+    }
+}
